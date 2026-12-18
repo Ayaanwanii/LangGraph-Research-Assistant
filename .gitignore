@@ -1,0 +1,8 @@
+.venv/
+.env
+.research/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.gguf
+.DS_Store

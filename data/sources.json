@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sqlite-process",
+    "title": "SQLite Is Serverless",
+    "publisher": "SQLite",
+    "section": "1. SQLite Is Serverless",
+    "url": "https://sqlite.org/serverless.html",
+    "retrieved": "2026-12-17",
+    "keywords": "sqlite architecture offline desktop local deployment embedded connection processes server installation",
+    "passage": "SQLite runs inside the application process. The application reads and writes local database files directly. No separate database server needs to be installed or started."
+  },
+  {
+    "id": "postgres-process",
+    "title": "Architectural Fundamentals",
+    "publisher": "PostgreSQL Global Development Group",
+    "section": "1.2. Architectural Fundamentals",
+    "url": "https://www.postgresql.org/docs/18/tutorial-arch.html",
+    "retrieved": "2026-12-17",
+    "keywords": "postgres postgresql architecture offline desktop local deployment client connection processes server installation",
+    "passage": "A PostgreSQL session involves a client application and a postgres server process. The server manages database files and accepts client connections. Client and server can run on the same host or on different hosts. For a self-contained offline desktop deployment, the client can use a server running on that desktop. The server starts a backend process for each client connection."
+  },
+  {
+    "id": "sqlite-wal",
+    "title": "Write-Ahead Logging",
+    "publisher": "SQLite",
+    "section": "2.2. Concurrency",
+    "url": "https://www.sqlite.org/wal.html#concurrency",
+    "retrieved": "2026-12-17",
+    "keywords": "sqlite wal write ahead logging concurrency readers writers simultaneous transactions snapshot",
+    "passage": "In WAL mode a reader keeps its own end mark, so it sees a consistent snapshot even as a writer appends to the log. Readers and a writer can operate concurrently. Only one writer can append to the WAL at a time."
+  }
+]

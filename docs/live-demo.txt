@@ -1,0 +1,57 @@
+1. Research both databases
+You › Compare SQLite and PostgreSQL for a desktop app used without internet. Which processes must run locally for each option?
+
+Research assistant | model research-local | thread live-demo
+Planner → search
+Researcher • search_sources("SQLite vs PostgreSQL local processes for offline desktop applications") → 2 matches: sqlite-process, postgres-process
+Planner → read
+Researcher • read_passage("sqlite-process") → 1 passage
+Planner → read
+Researcher • read_passage("postgres-process") → 1 passage
+Planner → answer
+Responder • 2 cited passage(s), 3 tool call(s)
+
+- SQLite requires no separate server process because the database operates entirely within the application process and accesses local files directly. [1]
+- PostgreSQL requires a separate server process to manage database files and accept client connections, even in offline desktop use, where the server can run on the same host as the client application. [2]
+
+Sources
+[1] SQLite Is Serverless · 1. SQLite Is Serverless — https://sqlite.org/serverless.html
+[2] Architectural Fundamentals · 1.2. Architectural Fundamentals — https://www.postgresql.org/docs/18/tutorial-arch.html
+
+2. Resume the same thread after restarting Python
+You › Which of those two needs fewer processes? Give me one sentence and keep the source.
+
+Research assistant | model research-local | thread live-demo
+Planner → answer
+Responder • 2 cited passage(s), 0 tool call(s)
+
+SQLite needs fewer processes because it runs entirely within the application process without requiring a separate server process, whereas PostgreSQL requires a separate server process to manage database files and accept client connections, even in offline desktop use. [1][2]
+
+Sources
+[1] SQLite Is Serverless · 1. SQLite Is Serverless — https://sqlite.org/serverless.html
+[2] Architectural Fundamentals · 1.2. Architectural Fundamentals — https://www.postgresql.org/docs/18/tutorial-arch.html
+
+3. Ask for a measurement outside the corpus
+You › On my laptop, exactly how many milliseconds does each take to insert 10,000 rows?
+
+Research assistant | model research-local | thread live-demo
+Planner → report_gap
+Responder • 0 cited passage(s), 0 tool call(s)
+
+The available passages do not establish the requested information.
+
+4. Recover with a new question
+You › How many writers can append at the same time in SQLite WAL mode?
+
+Research assistant | model research-local | thread live-demo
+Planner → search
+Researcher • search_sources("how many writers can append at the same time in SQLite WAL mode") → 2 matches: sqlite-wal, sqlite-process
+Planner → read
+Researcher • read_passage("sqlite-wal") → 1 passage
+Planner → answer
+Responder • 1 cited passage(s), 2 tool call(s)
+
+Only one writer can append to the SQLite WAL at a time. [1]
+
+Sources
+[1] Write-Ahead Logging · 2.2. Concurrency — https://www.sqlite.org/wal.html#concurrency
